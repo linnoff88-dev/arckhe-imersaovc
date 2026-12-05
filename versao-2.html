@@ -1,186 +1,76 @@
-<!DOCTYPE html>
-<html lang="pt-BR" class="dark">
-<head>
-<link rel="icon" href="/capa/favicon.ico" type="image/x-icon">
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Imersêo Vibe Coding · A virada de quem constrói com IA | ARCKHÉ AI</title>
-<meta name="description" content="Em 3 dias presenciais você sai do zero a um SaaS publicado com agentes de IA. A jornada completa — mentalidade, construçêo e monetizaçêo.">
-<!-- ====================================================================
-     CONFIG — EDITE os href dos botões com seus links de checkout Asaas:
-     INDIVIDUAL (R$ 3.000) e DUPLA (R$ 2.700/pessoa, para 2 ou mais).
-     Padrêo idêntico ao ARCKHÉ.vip: https://www.asaas.com/c/XXXX no href.
-==================================================================== -->
-<script src="https://cdn.tailwindcss.com"></script>
-<script>
-  tailwind.config = { darkMode:'class', theme:{ extend:{
+<!DOCTYPE html> <html lang="pt-BR" class="dark"> <head> <script> (function () {
+    try {
+      var html = document.documentElement;
+      var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+      var p = clone(DEF);
+      function clone(o) { var r = {}; for (var x in o) r[x] = o[x]; return r; }
+      try {
+        var raw = localStorage.getItem('arckhe.prefs');
+        if (raw) {
+          var parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') {
+            for (var k in DEF) if (parsed[k] != null) p[k] = parsed[k];
+          }
+        }
+      } catch (e) { p = clone(DEF); }
+      var THEMES = { 'papel': { attr: 'papel', cs: 'light' }, 'sepia': { attr: 'sepia', cs: 'light' }, 'escuro': { attr: 'escuro', cs: 'dark' }, 'dark': { attr: 'escuro', cs: 'dark' } };
+      var t = THEMES[p.theme] || THEMES['papel'];
+      html.setAttribute('data-theme', t.attr);
+      html.style.colorScheme = t.cs;
+      var font = (p.font === 'sans' || p.font === 'hyperlegible') ? p.font : 'serif';
+      html.setAttribute('data-font', font);
+      var s = html.style;
+      var scale = (+p.fontScale || 100);
+      s.setProperty('--fontscale', scale + '%');
+      html.setAttribute('data-fontscale', String(scale));
+      var lw = (+p.lineWidth || 66);
+      s.setProperty('--measure', lw + 'ch');
+      html.setAttribute('data-line-width', lw <= 62 ? 'estreito' : (lw >= 70 ? 'largo' : 'medio'));
+    } catch (err) {
+      try { document.documentElement.setAttribute('data-theme', 'papel'); document.documentElement.style.colorScheme = 'light'; } catch (e) {}
+    }
+  })(); </script> <link rel="icon" href="/capa/favicon.ico" type="image/x-icon"> <meta charset="UTF-8"> <meta name="viewport" content="width=device-width,initial-scale=1"> <title>Imersão Vibe Coding · A virada de quem constrói com IA | ARCKHÉ AI</title> <meta name="description" content="Em 3 dias presenciais você sai do zero a um SaaS publicado com agentes de IA. A jornada completa — mentalidade, construção e monetização."> <script src="https://cdn.tailwindcss.com"></script> <script> tailwind.config = { darkMode:'class', theme:{ extend:{
     colors:{ primary:'#6C67BD', ink:{900:'#0c0a09',800:'#1c1917',700:'#292524',600:'#44403c'} },
     fontFamily:{ sans:['Inter','sans-serif'], serif:['"Playfair Display"','serif'] }
-  }}}
-</script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&display=swap" rel="stylesheet">
-<style>
-  body{font-family:'Inter',sans-serif;background:#0c0a09;scroll-behavior:smooth}
-  h1,h2,.serif{font-family:'Playfair Display',serif}
-  .rule{height:1px;background:linear-gradient(90deg,transparent,rgba(250,204,21,.5),transparent)}
-  .drop::first-letter{font-family:'Playfair Display',serif;font-size:3.4em;float:left;line-height:.8;padding:.05em .12em 0 0;color:#6C67BD}
-  .cta{transition:transform .15s,box-shadow .15s;box-shadow:0 14px 40px -14px rgba(250,204,21,.6)}
-  .cta:hover{transform:translateY(-2px)}
-
-/* === ARCKHÉ Responsive === */
-@media (max-width: 768px) {
-    body { font-size: 15px; }
-    .wrap, .container, .maxw { padding: 0 1rem; }
-    h1 { font-size: 1.8rem; }
-    h2 { font-size: 1.4rem; }
-    h3 { font-size: 1.2rem; }
-    .grid, .cols { grid-template-columns: 1fr; }
-    .nav, .menu { flex-wrap: wrap; }
-    .btn, .cta { width: 100%; text-align: center; }
-    .hero, .banner { padding: 2rem 1rem; }
-    table { display: block; overflow-x: auto; }
-    pre { font-size: 0.8rem; overflow-x: auto; }
-    img, video { max-width: 100%; height: auto; }
-}
-@media (max-width: 480px) {
-    body { font-size: 14px; }
-    h1 { font-size: 1.5rem; }
-    h2 { font-size: 1.2rem; }
-    .grid, .cols { grid-template-columns: 1fr; }
-    .btn, .cta { padding: 0.7rem 1rem; }
-}
-@media (min-width: 1200px) {
-    .wrap, .container { max-width: 1100px; margin: 0 auto; }
-}
-/* Viewport meta (se não existir) */
-
-</style>
-</head>
-<body class="bg-ink-900 text-stone-200 antialiased">
-
-<!-- NAV -->
-<nav class="sticky top-0 z-50 bg-ink-900/85 backdrop-blur border-b border-white/10">
-  <div class="max-w-5xl mx-auto px-5 h-16 flex items-center justify-between">
-    <a href="#" class="serif text-lg font-bold tracking-wide">Imersêo Vibe Coding</a>
-    <a href="#oferta" class="text-sm font-semibold text-primary hover:underline">Garantir vaga →</a>
-  </div>
-</nav>
-
-<!-- HERO EDITORIAL -->
-<header class="max-w-3xl mx-auto px-5 pt-20 pb-16 text-center">
-  <p class="uppercase tracking-[0.3em] text-xs text-stone-400 mb-6">Imersêo presencial · Itaguaí — RJ · 3 dias</p>
-  <h1 class="text-4xl sm:text-6xl font-extrabold leading-[1.08] mb-7">
-    A diferença entre <span class="italic text-primary">assistir</span><br>e <span class="italic text-primary">publicar</span> sêo 3 dias.
-  </h1>
-  <p class="text-lg text-stone-300 leading-relaxed mb-8">
-    A maioria coleciona cursos. Você vai sair daqui com um SaaS de verdade no ar — construído por você, com agentes de IA, ao lado de quem já fez. Do zero ao produto publicado.
-  </p>
-  <a href="#oferta" class="cta inline-block bg-primary text-black font-bold px-9 py-4 rounded-full text-lg">Quero viver essa virada</a>
-  <div class="rule mt-16"></div>
-</header>
-
-<!-- ANTES / DEPOIS -->
-<section class="max-w-4xl mx-auto px-5 py-12">
-  <h2 class="text-3xl font-bold text-center mb-10">A travessia</h2>
-  <div class="grid md:grid-cols-2 gap-5">
-    <div class="rounded-2xl border border-white/10 bg-ink-800/60 p-7">
-      <div class="uppercase text-xs tracking-widest text-stone-500 mb-3">Antes</div>
-      <ul class="space-y-3 text-stone-300">
-        <li>— Ideias paradas na cabeça, sem virar produto.</li>
-        <li>— Cursos gravados que você nunca termina.</li>
-        <li>— "Um dia eu aprendo a programar de verdade".</li>
-        <li>— Medo de deploy, banco, pagamento, segurança.</li>
-      </ul>
-    </div>
-    <div class="rounded-2xl border border-primary/30 bg-gradient-to-b from-primary/10 to-transparent p-7">
-      <div class="uppercase text-xs tracking-widest text-primary mb-3">Depois de 3 dias</div>
-      <ul class="space-y-3 text-stone-200">
-        <li>✦ Um SaaS de assistentes com IA publicado.</li>
-        <li>✦ O método pra construir qualquer próximo projeto.</li>
-        <li>✦ Auth, dashboard, agentes, pagamentos, deploy — feitos.</li>
-        <li>✦ O código-fonte e os prompts em mêos.</li>
-      </ul>
-    </div>
-  </div>
-</section>
-
-<!-- NARRATIVA / CAPÍTULOS -->
-<section class="max-w-3xl mx-auto px-5 py-16">
-  <div class="space-y-12">
-    <div>
-      <div class="serif text-primary text-sm mb-2">Dia um</div>
-      <h3 class="serif text-2xl font-bold mb-3">Você aprende a pensar como quem constrói.</h3>
-      <p class="drop text-stone-300 leading-relaxed">Mentalidade e arquitetura. Da ideia ao MVP usando Vibe Coding: pastas, APIs, contexto global, fluxo de execuçêo. No fim do dia, a fundaçêo do seu produto já está de pé.</p>
-    </div>
-    <div>
-      <div class="serif text-primary text-sm mb-2">Dia dois</div>
-      <h3 class="serif text-2xl font-bold mb-3">O produto ganha inteligência.</h3>
-      <p class="text-stone-300 leading-relaxed">Auth, dashboard, system prompts, upload multimodal e histórico. Depois, a parte que muda o jogo: multiagentes, orquestraçêo, MCP e memória. Seu SaaS começa a pensar.</p>
-    </div>
-    <div>
-      <div class="serif text-primary text-sm mb-2">Dia três</div>
-      <h3 class="serif text-2xl font-bold mb-3">Do código ao negócio no ar.</h3>
-      <p class="text-stone-300 leading-relaxed">Plataforma multibot, bots especialistas e canais. Segurança, pagamentos, landing page e deploy. Você termina a imersêo com um produto publicado e pronto pra cobrar.</p>
-    </div>
-  </div>
-</section>
-
-<!-- O QUE LEVA -->
-<section class="border-y border-white/10 bg-ink-800/40">
-  <div class="max-w-4xl mx-auto px-5 py-16">
-    <h2 class="text-2xl font-bold text-center mb-8">Tudo o que sai construído</h2>
-    <div class="grid grid-cols-2 md:grid-cols-3 gap-x-8 gap-y-3 text-stone-300">
-      <div class="flex gap-2"><span class="text-primary">✦</span>Login e autenticaçêo</div>
-      <div class="flex gap-2"><span class="text-primary">✦</span>Dashboard interativo</div>
-      <div class="flex gap-2"><span class="text-primary">✦</span>Agentes inteligentes</div>
-      <div class="flex gap-2"><span class="text-primary">✦</span>Skills e ferramentas</div>
-      <div class="flex gap-2"><span class="text-primary">✦</span>Upload multimodal</div>
-      <div class="flex gap-2"><span class="text-primary">✦</span>Sistema multibot</div>
-      <div class="flex gap-2"><span class="text-primary">✦</span>Pagamentos e planos</div>
-      <div class="flex gap-2"><span class="text-primary">✦</span>Landing page</div>
-      <div class="flex gap-2"><span class="text-primary">✦</span>Deploy em produçêo</div>
-    </div>
-  </div>
-</section>
-
-<!-- DEPOIMENTOS (EDITAR com depoimentos reais) -->
-<section class="max-w-4xl mx-auto px-5 py-16">
-  <h2 class="text-2xl font-bold text-center mb-10">Quem construiu, conta</h2>
-  <div class="grid md:grid-cols-3 gap-5">
-    <!-- EDITAR: substitua pelos depoimentos reais de alunos -->
-    <figure class="rounded-2xl border border-white/10 bg-ink-800/60 p-6">
-      <blockquote class="text-stone-300 italic mb-4">"Entrei sem saber programar e saí com um SaaS no ar. Inacreditável o que dá pra fazer em 3 dias."</blockquote>
-      <figcaption class="text-sm text-stone-500">— Participante da turma</figcaption>
-    </figure>
-    <figure class="rounded-2xl border border-white/10 bg-ink-800/60 p-6">
-      <blockquote class="text-stone-300 italic mb-4">"O método destrava. Hoje eu construo meus próprios produtos com IA sem travar no deploy."</blockquote>
-      <figcaption class="text-sm text-stone-500">— Participante da turma</figcaption>
-    </figure>
-    <figure class="rounded-2xl border border-white/10 bg-ink-800/60 p-6">
-      <blockquote class="text-stone-300 italic mb-4">"Vale cada minuto. Presencial faz toda a diferença — você constrói com suporte do lado."</blockquote>
-      <figcaption class="text-sm text-stone-500">— Participante da turma</figcaption>
-    </figure>
-  </div>
-</section>
-
-<!-- OFERTA -->
-<section id="oferta" class="max-w-2xl mx-auto px-5 py-16">
-  <div class="rounded-3xl border border-primary/30 bg-gradient-to-b from-primary/10 to-ink-800 p-9 text-center">
-    <h2 class="serif text-3xl font-bold mb-2">Sua vaga na imersêo</h2>
-    <p class="text-stone-300 mb-7">Presencial em Itaguaí, RJ · 3 dias · código-fonte, prompts e suporte inclusos. Apenas <strong>20 vagas</strong>.</p>
-    <div class="text-stone-400">De <span class="line-through">R$ 4.800</span> por</div>
-    <div class="text-6xl font-black text-primary my-2">R$ 3.000</div>
-    <div class="text-sm text-stone-400 mb-7">em até 6x no cartêo de crédito</div>
-    <a href="https://www.asaas.com/c/hkzrb361iks95c50" class="cta block bg-primary text-black font-extrabold text-lg px-8 py-4 rounded-full mb-4">Garantir minha vaga →</a>
-    <p class="text-xs text-stone-500 mt-5">🔒 Pagamento via Asaas · cartêo de crédito em até 6x</p>
-  </div>
-</section>
-
-<footer class="border-t border-white/10 py-8 text-center text-stone-500 text-sm">
-  <p class="serif">Imersêo Vibe Coding · Do Zero ao SaaS com IA · 2026</p>
-  <p class="mt-2"><a href="https://linnoff88-dev.github.io/arckhe-ai/" target="_blank" class="text-primary hover:underline">ARCKHÉ AI</a></p>
-</footer>
-
-</body>
-</html>
+  }}} </script> <link rel="preconnect" href="https://fonts.googleapis.com"> <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&family=Atkinson+Hyperlegible&display=swap" rel="stylesheet"> <style>body{font-family:Inter,sans-serif;background:#0c0a09;scroll-behavior:smooth}.serif,h1,h2{font-family:'Playfair Display',serif}.rule{height:1px;background:linear-gradient(90deg,transparent,rgba(250,204,21,.5),transparent)}.drop::first-letter{font-family:'Playfair Display',serif;font-size:3.4em;float:left;line-height:.8;padding:.05em .12em 0 0;color:#6c67bd}.cta{transition:transform .15s,box-shadow .15s;box-shadow:0 14px 40px -14px rgba(250,204,21,.6)}.cta:hover{transform:translateY(-2px)}@media (max-width:768px){body{font-size:15px}.container,.maxw,.wrap{padding:0 1rem}h1{font-size:1.8rem}h2{font-size:1.4rem}h3{font-size:1.2rem}.cols,.grid{grid-template-columns:1fr}.menu,.nav{flex-wrap:wrap}.btn,.cta{width:100%;text-align:center}.banner,.hero{padding:2rem 1rem}table{display:block;overflow-x:auto}pre{font-size:.8rem;overflow-x:auto}img,video{max-width:100%;height:auto}}@media (max-width:480px){body{font-size:14px}h1{font-size:1.5rem}h2{font-size:1.2rem}.cols,.grid{grid-template-columns:1fr}.btn,.cta{padding:.7rem 1rem}}@media (min-width:1200px){.container,.wrap{max-width:1100px;margin:0 auto}}/* arckhe-reading-controls */html[data-theme=papel] body{background:#F6F1E7;color:#2A2620}html[data-theme=sepia] body{background:#ECE0C9;color:#43331F}html[data-theme=escuro] body{background:#0E0D14;color:#ECE6D9}html[data-font=sans]{--serif:var(--sans)}html[data-font=hyperlegible]{--serif:"Atkinson Hyperlegible",system-ui,sans-serif;--sans:"Atkinson Hyperlegible",system-ui,sans-serif}html[data-fontscale="112"]{zoom:1.12}html[data-fontscale="125"]{zoom:1.25}html[data-fontscale="90"]{zoom:.9}html[data-font=serif] body{font-family:var(--serif,Georgia,"Times New Roman",serif)}html[data-font=sans] body{font-family:var(--sans,system-ui,Segoe UI,Roboto,sans-serif)}html[data-line-width="62"],html[data-line-width=estreito] main,html[data-line-width="62"] .wrap,html[data-line-width="62"] .container,html[data-line-width="62"] .content{max-width:54ch;margin-left:auto;margin-right:auto}html[data-line-width="70"],html[data-line-width=largo] main,html[data-line-width="70"] .wrap,html[data-line-width="70"] .container,html[data-line-width="70"] .content{max-width:78ch;margin-left:auto;margin-right:auto}.rc-panel{position:fixed;left:14px;bottom:14px;z-index:9998;display:flex;flex-wrap:wrap;gap:4px;max-width:min(560px,calc(100vw - 28px));padding:6px;border-radius:12px;background:color-mix(in srgb,var(--bg,#0E0D14) 85%,transparent);border:1px solid var(--line,#2A2637);backdrop-filter:blur(8px)}.rc-group{display:flex;overflow:hidden;border:1px solid var(--line,#2A2637);border-radius:8px}.rc-btn{background:transparent;border:0;border-right:1px solid var(--line,#2A2637);color:var(--muted,#948DA6);font:600 11px/1 var(--mono,ui-monospace,monospace);letter-spacing:.04em;padding:6px 9px;cursor:pointer}.rc-group .rc-btn:last-child{border-right:0}.rc-btn:hover{color:var(--ink,#ECE6D9);background:rgba(128,128,128,.14)}.rc-btn.is-active,.rc-btn[aria-pressed=true]{background:var(--accent,#6C67BD);color:var(--accent-ink,#FFFFFF)}@media(max-width:640px){.rc-panel{left:8px;right:8px;max-width:none}}</style> </head> <body class="bg-ink-900 text-stone-200 antialiased"> <nav class="sticky top-0 z-50 bg-ink-900/85 backdrop-blur border-b border-white/10"> <div class="max-w-5xl mx-auto px-5 h-16 flex items-center justify-between"> <a href="#" class="serif text-lg font-bold tracking-wide">Imersão Vibe Coding</a> <a href="#oferta" class="text-sm font-semibold text-primary hover:underline">Garantir vaga →</a> </div> </nav> <header class="max-w-3xl mx-auto px-5 pt-20 pb-16 text-center"> <p class="uppercase tracking-[0.3em] text-xs text-stone-400 mb-6">Imersão presencial · Itaguaí — RJ · 3 dias</p> <h1 class="text-4xl sm:text-6xl font-extrabold leading-[1.08] mb-7"> A diferença entre <span class="italic text-primary">assistir</span><br>e <span class="italic text-primary">publicar</span> são 3 dias. </h1> <p class="text-lg text-stone-300 leading-relaxed mb-8"> A maioria coleciona cursos. Você vai sair daqui com um SaaS de verdade no ar — construído por você, com agentes de IA, ao lado de quem já fez. Do zero ao produto publicado. </p> <a href="#oferta" class="cta inline-block bg-primary text-black font-bold px-9 py-4 rounded-full text-lg">Quero viver essa virada</a> <div class="rule mt-16"></div> </header> <section class="max-w-4xl mx-auto px-5 py-12"> <h2 class="text-3xl font-bold text-center mb-10">A travessia</h2> <div class="grid md:grid-cols-2 gap-5"> <div class="rounded-2xl border border-white/10 bg-ink-800/60 p-7"> <div class="uppercase text-xs tracking-widest text-stone-500 mb-3">Antes</div> <ul class="space-y-3 text-stone-300"> <li>— Ideias paradas na cabeça, sem virar produto.</li> <li>— Cursos gravados que você nunca termina.</li> <li>— "Um dia eu aprendo a programar de verdade".</li> <li>— Medo de deploy, banco, pagamento, segurança.</li> </ul> </div> <div class="rounded-2xl border border-primary/30 bg-gradient-to-b from-primary/10 to-transparent p-7"> <div class="uppercase text-xs tracking-widest text-primary mb-3">Depois de 3 dias</div> <ul class="space-y-3 text-stone-200"> <li>✦ Um SaaS de assistentes com IA publicado.</li> <li>✦ O método pra construir qualquer próximo projeto.</li> <li>✦ Auth, dashboard, agentes, pagamentos, deploy — feitos.</li> <li>✦ O código-fonte e os prompts em mãos.</li> </ul> </div> </div> </section> <section class="max-w-3xl mx-auto px-5 py-16"> <div class="space-y-12"> <div> <div class="serif text-primary text-sm mb-2">Dia um</div> <h3 class="serif text-2xl font-bold mb-3">Você aprende a pensar como quem constrói.</h3> <p class="drop text-stone-300 leading-relaxed">Mentalidade e arquitetura. Da ideia ao MVP usando Vibe Coding: pastas, APIs, contexto global, fluxo de execução. No fim do dia, a fundação do seu produto já está de pé.</p> </div> <div> <div class="serif text-primary text-sm mb-2">Dia dois</div> <h3 class="serif text-2xl font-bold mb-3">O produto ganha inteligência.</h3> <p class="text-stone-300 leading-relaxed">Auth, dashboard, system prompts, upload multimodal e histórico. Depois, a parte que muda o jogo: multiagentes, orquestração, MCP e memória. Seu SaaS começa a pensar.</p> </div> <div> <div class="serif text-primary text-sm mb-2">Dia três</div> <h3 class="serif text-2xl font-bold mb-3">Do código ao negócio no ar.</h3> <p class="text-stone-300 leading-relaxed">Plataforma multibot, bots especialistas e canais. Segurança, pagamentos, landing page e deploy. Você termina a imersão com um produto publicado e pronto pra cobrar.</p> </div> </div> </section> <section class="border-y border-white/10 bg-ink-800/40"> <div class="max-w-4xl mx-auto px-5 py-16"> <h2 class="text-2xl font-bold text-center mb-8">Tudo o que sai construído</h2> <div class="grid grid-cols-2 md:grid-cols-3 gap-x-8 gap-y-3 text-stone-300"> <div class="flex gap-2"><span class="text-primary">✦</span>Login e autenticação</div> <div class="flex gap-2"><span class="text-primary">✦</span>Dashboard interativo</div> <div class="flex gap-2"><span class="text-primary">✦</span>Agentes inteligentes</div> <div class="flex gap-2"><span class="text-primary">✦</span>Skills e ferramentas</div> <div class="flex gap-2"><span class="text-primary">✦</span>Upload multimodal</div> <div class="flex gap-2"><span class="text-primary">✦</span>Sistema multibot</div> <div class="flex gap-2"><span class="text-primary">✦</span>Pagamentos e planos</div> <div class="flex gap-2"><span class="text-primary">✦</span>Landing page</div> <div class="flex gap-2"><span class="text-primary">✦</span>Deploy em produção</div> </div> </div> </section> <section class="max-w-4xl mx-auto px-5 py-16"> <h2 class="text-2xl font-bold text-center mb-10">Quem construiu, conta</h2> <div class="grid md:grid-cols-3 gap-5"> <figure class="rounded-2xl border border-white/10 bg-ink-800/60 p-6"> <blockquote class="text-stone-300 italic mb-4">"Entrei sem saber programar e saí com um SaaS no ar. Inacreditável o que dá pra fazer em 3 dias."</blockquote> <figcaption class="text-sm text-stone-500">— Participante da turma</figcaption> </figure> <figure class="rounded-2xl border border-white/10 bg-ink-800/60 p-6"> <blockquote class="text-stone-300 italic mb-4">"O método destrava. Hoje eu construo meus próprios produtos com IA sem travar no deploy."</blockquote> <figcaption class="text-sm text-stone-500">— Participante da turma</figcaption> </figure> <figure class="rounded-2xl border border-white/10 bg-ink-800/60 p-6"> <blockquote class="text-stone-300 italic mb-4">"Vale cada minuto. Presencial faz toda a diferença — você constrói com suporte do lado."</blockquote> <figcaption class="text-sm text-stone-500">— Participante da turma</figcaption> </figure> </div> </section> <section id="oferta" class="max-w-2xl mx-auto px-5 py-16"> <div class="rounded-3xl border border-primary/30 bg-gradient-to-b from-primary/10 to-ink-800 p-9 text-center"> <h2 class="serif text-3xl font-bold mb-2">Sua vaga na imersão</h2> <p class="text-stone-300 mb-7">Presencial em Itaguaí, RJ · 3 dias · código-fonte, prompts e suporte inclusos. Apenas <strong>20 vagas</strong>.</p> <div class="text-stone-400">De <span class="line-through">R$ 4.800</span> por</div> <div class="text-6xl font-black text-primary my-2">R$ 3.000</div> <div class="text-sm text-stone-400 mb-7">em até 6x no cartão de crédito</div> <a href="https://www.asaas.com/c/hkzrb361iks95c50" class="cta block bg-primary text-black font-extrabold text-lg px-8 py-4 rounded-full mb-4">Garantir minha vaga →</a> <p class="text-xs text-stone-500 mt-5">🔒 Pagamento via Asaas · cartão de crédito em até 6x</p> </div> </section> <footer class="border-t border-white/10 py-8 text-center text-stone-500 text-sm"> <p class="serif">Imersão Vibe Coding · Do Zero ao SaaS com IA · 2026</p> <p class="mt-2"><a href="https://linnoff88-dev.github.io/arckhe-ai/" target="_blank" class="text-primary hover:underline">Arckhé</a></p> </footer> <script> (function () {
+  try {
+    var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+    var p = {};
+    try { var raw = localStorage.getItem('arckhe.prefs');
+      if (raw) { var j = JSON.parse(raw); if (j && typeof j === 'object') p = j; } } catch (e) {}
+    var html = document.documentElement;
+    function set(k, v) { p[k] = v; try { localStorage.setItem('arckhe.prefs', JSON.stringify(p)); } catch (e) {} apply(); }
+    function apply() {
+      var t = p.theme || DEF.theme; if (t === 'dark') t = 'escuro';
+      var f = p.font || DEF.font; var s = p.fontScale || DEF.fontScale; var w = p.lineWidth || DEF.lineWidth;
+      html.setAttribute('data-theme', t);
+      try { html.style.colorScheme = (t === 'escuro') ? 'dark' : 'light'; } catch (e) {}
+      html.setAttribute('data-font', f);
+      html.setAttribute('data-fontscale', String(s));
+      html.setAttribute('data-line-width', String(w));
+      var sel = '[data-arckhe-set-theme],[data-arckhe-set-font],[data-arckhe-set-fontscale],[data-arckhe-set-linewidth]';
+      document.querySelectorAll(sel).forEach(function (b) {
+        var key, val;
+        if (b.hasAttribute('data-arckhe-set-theme')) { key = 'theme'; val = b.getAttribute('data-arckhe-set-theme'); }
+        else if (b.hasAttribute('data-arckhe-set-font')) { key = 'font'; val = b.getAttribute('data-arckhe-set-font'); }
+        else if (b.hasAttribute('data-arckhe-set-fontscale')) { key = 'fontScale'; val = b.getAttribute('data-arckhe-set-fontscale'); }
+        else { key = 'lineWidth'; val = b.getAttribute('data-arckhe-set-linewidth'); }
+        var cur = p[key] != null ? String(p[key]) : String(DEF[key]);
+        if (key === 'theme' && cur === 'dark') cur = 'escuro';
+        var on = cur === String(val);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+        b.classList.toggle('is-active', on);
+      });
+    }
+    document.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-arckhe-set-theme],[data-arckhe-set-font],[data-arckhe-set-fontscale],[data-arckhe-set-linewidth]');
+      if (!b) return;
+      if (b.hasAttribute('data-arckhe-set-theme')) set('theme', b.getAttribute('data-arckhe-set-theme'));
+      else if (b.hasAttribute('data-arckhe-set-font')) set('font', b.getAttribute('data-arckhe-set-font'));
+      else if (b.hasAttribute('data-arckhe-set-fontscale')) set('fontScale', +b.getAttribute('data-arckhe-set-fontscale'));
+      else set('lineWidth', +b.getAttribute('data-arckhe-set-linewidth'));
+    });
+    apply();
+  } catch (err) {}
+})(); </script>
+</body> </html> 
